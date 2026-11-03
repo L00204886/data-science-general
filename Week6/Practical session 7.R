@@ -42,7 +42,8 @@ summary(cars)
 # am has 19 automatic and 13 manual
 
 # Examine the pairs of data
-windows(16,10)
+#windows(16,10)
+options(repr.plot.width = 16, repr.plot.height = 10)
 pairs.panels(cars,
              smooth = FALSE,      # If TRUE, draws loess smooths
              scale = FALSE,      # If TRUE, scales the correlation text font
@@ -67,6 +68,21 @@ pairs.panels(cars,
 # wt = num (independent) 
 # mpg = num (dependent) 
 
+##Descriptive statistics
+range(cars$mpg)
+mean(beavers_data$mpg)
+median(beavers_data$mpg)
+var(beavers_data$mpg)
+
+
+## Normality test
+#1. Histogram
+#H0
+#H1
+#windows(16,10)
+options(repr.plot.width = 16, repr.plot.height = 10)
+
+hist(beavers_data$temp,xlab='temp', ylab='count')
 
 
 
@@ -75,7 +91,9 @@ attach(cars)
 
 
 #str(cars)
-windows(20,10)
+#windows(20,10)
+options(repr.plot.width = 20, repr.plot.height = 10)
+
 par(mfrow = c(1, 2))
 
 # this line represents normal distribution
@@ -95,7 +113,8 @@ qqline(mpg,col = "red")
 # Check wt for normality
 # We can see that the distribution is generally bell shaped
 # which is typical of data that is normally distributed
-windows(20,10)
+#windows(20,10)
+options(repr.plot.width = 20, repr.plot.height = 10)
 # arrange plots in 1 rows and 2 column
 par(mfrow = c(1, 2))
 
@@ -161,6 +180,8 @@ detach(cars)
 # to the plot to evaluate normality
 # for active period = no
 windows(20,10)
+
+
 
 # arrange plots in 1 rows and 2 column
 par(mfrow = c(1, 2))

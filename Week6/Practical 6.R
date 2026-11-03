@@ -26,7 +26,7 @@ View(beaver1)
 beavers_data <- beaver1
 beavers_data
 str(beavers_data)
-
+View(beavers_data)
 
 # First we need to ensure that data is in correct format
 # Activ should be a factor
@@ -48,7 +48,8 @@ var(beavers_data$temp)
 #1. Histogram
 #H0
 #H1
-windows(16,10)
+#windows(16,10)
+options(repr.plot.width = 16, repr.plot.height = 10)
 hist(beavers_data$temp,xlab='temp', ylab='count')
 
 
@@ -63,7 +64,8 @@ hist(beavers_data$temp,xlab='temp', ylab='count')
 # is split ie "activ"
 library("lattice")
 attach(beavers_data)
-windows(20,10)
+#windows(20,10)
+options(repr.plot.width = 20, repr.plot.height = 10)
 histogram(~temp | activ, 
           data = beavers_data, 
           main = "Distribution of beaver activity data", 
@@ -82,7 +84,8 @@ library(psych)
 
 # Using the default pairs() option first
 # to examine correlations between variables
-windows(16,10)
+#windows(16,10)
+options(repr.plot.width = 16, repr.plot.height = 10)
 plot(beavers_data)
 pairs(beavers_data, labels = colnames(beavers_data),
       main = "Beavers dataset correlation plot")
@@ -91,7 +94,8 @@ pairs(beavers_data, labels = colnames(beavers_data),
 # Seems there could be a positive correlation between 
 # temp and activ
 #More detailed correlation analysis using pairs.panels
-windows(16,10)
+#windows(16,10)
+options(repr.plot.width = 16, repr.plot.height = 10)
 pairs.panels(beavers_data,
              smooth = TRUE,      # If TRUE, draws less smooths
              scale = FALSE,      # If TRUE, scales the correlation text font
@@ -132,14 +136,16 @@ tapply(temp, activ, summary)
 
 ##Q-Q plot
 attach(beavers_data)
-windows(16,10)
+#windows(16,10)
+options(repr.plot.width = 16, repr.plot.height = 10)
 qqnorm(temp)
 # this line represents normal distribution
 qqline(temp, col = "red")
 
 
 # arrange plots in 1 rows and 2 column
-windows(16,10)
+#windows(16,10)
+options(repr.plot.width = 16, repr.plot.height = 10)
 par(mfrow = c(1, 2))
 
 with(beavers_data, {
